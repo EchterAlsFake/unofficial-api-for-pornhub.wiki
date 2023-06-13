@@ -1,5 +1,3 @@
-# Introduction
-
 PHUB is a small API made for PornHub (PH).
 
 # How does it works?
