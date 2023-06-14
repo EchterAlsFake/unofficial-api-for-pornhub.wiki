@@ -35,7 +35,7 @@ It is located in `phub/core.py`.
 > > 
 > > Returns whether the authentification has failed or not.
 > 
-> ### *classmethod* `from_file`
+> ### *class* `from_file`
 > ¤ `from_file( data )`
 > > Get credentials from a file, dictionnary object or JSON string and creates a new `Client` object.
 > > Useful to hide credentials from python files.
@@ -336,7 +336,7 @@ PH users are repartited in multiple categories (from what i understood):
 | `name`    | `str` | Name of the user.           |
 | `path`    | `str` | Short URL of the user page. |
 
-> ### *classmethod* `from_video`
+> ### *class* `from_video`
 > ¤ `from_video( video )`
 > > Find the user in a video.
 > > 
@@ -344,7 +344,7 @@ PH users are repartited in multiple categories (from what i understood):
 > > |----------|---------|--------------------------|
 > > | `video`  | `Video` | The video to parse from. |
 > 
-> ### *classmethod* `get`
+> ### *class* `get`
 > ¤ `get( client, url=None, name=None )`
 > > Find a user on PH knowing only its channel URL or its name.
 > > 
@@ -403,4 +403,4 @@ Frozen class representing a quality for a video to download.
 > 
 > /
 
-TODO attributes for all
+##### EOF
