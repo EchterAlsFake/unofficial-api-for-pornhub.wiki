@@ -14,7 +14,7 @@ It is located in `phub/core.py`.
 
 > ### `__init__`
 > ¤ *func* `__init__( username=None, password=None, session=None, autologin=False )`
-> > Initialises a new Client object.
+> > Initialises a new [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > 
 > > The client can be used with or without client credentials.
 > > 
@@ -22,7 +22,7 @@ It is located in `phub/core.py`.
 > > | ----------- |------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 > > | `username`  | `str`              |Optional username of the account to connect to.                                                                                                  |
 > > | `password`  | `str`              | Optional password of the account to connect to.                                                                                                 |
-> > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old Client object.                                  |
+> > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.                                  |
 > > | `autologin` |`bool`              | If `True`, will start login directly after the client initialisation. if not, you would have to call the `login()` method if you want to login. |
 > 
 > ### `login`
@@ -37,14 +37,14 @@ It is located in `phub/core.py`.
 > 
 > ### `from_file`
 > ¤ *classmethod* `from_file( data )`
-> > Get credentials from a file, dictionnary object or JSON string and creates a new `Client` object.
+> > Get credentials from a file, dictionnary object or JSON string and creates a new [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > Useful to hide credentials from python files.
 > > 
 > > | Argument | Type                          | Description                     |
 > > |----------|-------------------------------|---------------------------------|
 > > | `data`   | `str` | `dict` | `TextIOBase` | The data to parse or read from. |
 > > 
-> > Returns a `Client` object.
+> > Returns a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 >
 > ### `get`
 > ¤ *func* `get( url=None, key=None, preload=True )`
@@ -57,7 +57,7 @@ It is located in `phub/core.py`.
 > > | `key`     | `str`  | The viewkey of the video.                          |
 > > | `preload` | `bool` | Wether to fetch and parse the video automatically. |
 > > 
-> > Returns a `Video` object.
+> > Returns a [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) object.
 > 
 > ### `get_user`
 > ¤ *func* `get_user( url=None, name=None )`
@@ -70,7 +70,7 @@ It is located in `phub/core.py`.
 > > | `url`     | `str` | The URL of the user profile. |
 > > | `name`    | `str` | The name of the user.        |
 > > 
-> > Returns a `User` object.
+> > Returns a [`User`](https://github.com/Egsagon/PHUB/wiki/Classes#user-object) object.
 > 
 > ### `search`
 > ¤ *func* `search( query )`
@@ -80,7 +80,7 @@ It is located in `phub/core.py`.
 > > |----------|-------|---------------------------------|
 > > | `query`  | `str` | Word, sentence, etc. to search. |
 > > 
-> > Returns a `VideoIterator` object.
+> > Returns a [`VideoIterator`](https://github.com/Egsagon/PHUB/wiki/Classes#videoiterator-object) object.
 > 
 > ### `_call`
 > ¤ *func* `_call( method, func, headers={}, data=None, simple_url=True, throw=True )`
@@ -106,7 +106,7 @@ Note: All properties are cached. Use `refresh()` to reload them.
 
 | Attribute | Type     | Description             |
 |-----------|----------|-------------------------|
-| `client`  | `Client` | Client parent.          |
+| `client`  | `Client` | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.          |
 | `url`     | `str`    | URL of the video.       |
 | `key`     | `str`    | URL video viewkey.      |
 | `page`    | `str`    | Raw video page.         |
@@ -115,7 +115,7 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > ### `__init__`
 > ¤ *func* `__init__( client, url, preload=False )`
 > > Generate a new video object, knowing its absolute URL.
-> > The initialisation requires a `Client` object to handle requests.
+> > The initialisation requires a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to handle requests.
 > > 
 > > | Argument  | Type     | Description                                         |
 > > |-----------|----------|-----------------------------------------------------|
@@ -141,21 +141,21 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > > | Argument      | Type       | Description                                                                                           |
 > > |---------------|------------|-------------------------------------------------------------------------------------------------------|
 > > | `path`        | `str`      | File path or directory path. If directory, will use the title of the video as filename.               |
-> > | `quality`     | `Quality`  | Desired quality of the video.                                                                         |
+> > | `quality`     | `Quality`  | Desired [`quality`](https://github.com/Egsagon/PHUB/wiki/Classes#quality-object) of the video.                                                                         |
 > > | `quiet`       | `bool`     | If True, will use logging to show video downloading progress.                                         |
 > > | `callback`    | `Callable` | If set, will constantly update progress by passing `current` and `total` arguents into this function. |
 > > | `max_retries` | `int`      | Maximum retries for fetching one segment. If the download still fails after, segment will be skipped. |
 > 
 > ### `get_M3U`
 > ¤ *func* `get_M3U( quality, process=True )`
-> > Fetch the URL of the video M3U file containing segments for a certain quality.
+> > Fetch the URL of the video M3U file containing segments for a certain [`quality`](https://github.com/Egsagon/PHUB/wiki/Classes#quality-object).
 > > Optionally, process the file by fetching and parsing it.
 > > 
 > > This is useful if you do not want to use the `download()` method and want to download a video using a threaded downloader.
 > > 
 > > | Argument  | Type      | Description                             |
 > > |-----------|-----------|-----------------------------------------|
-> > | `quality` | `Quality` | Desired quality of the video.           |
+> > | `quality` | `Quality` | Desired [`quality`](https://github.com/Egsagon/PHUB/wiki/Classes#quality-object) of the video.           |
 > > | `process` | `bool`    | Wether to fetch and parse the M3U file. |
 > > 
 > > Returns the URL of the file if `process` is `False`, else a list of URLs for each video segment.
@@ -192,11 +192,11 @@ Note: All properties are cached. Use `refresh()` to reload them.
 >
 > ### *prop:* `tags`
 >
-> > Get a list of `Tag` objects, each representing a tag of the video.
+> > Get a list of [`Tag`](https://github.com/Egsagon/PHUB/wiki/Classes#tag-object) objects, each representing a tag of the video.
 >
 > ### *prop:* `like`
 >
-> > `Like` dataclass of the video. Represent likes and dislikes of the video.
+> > [`Like`](https://github.com/Egsagon/PHUB/wiki/Classes#like-object) dataclass of the video. Represent likes and dislikes of the video.
 >
 > ### *prop:* `views`
 >
@@ -212,7 +212,7 @@ Note: All properties are cached. Use `refresh()` to reload them.
 >
 > ### *prop:* `author`
 >
-> > A `User` object representing the author of the video.
+> > A [`User`](https://github.com/Egsagon/PHUB/wiki/Classes#user-object) object representing the author of the video.
 >
 > /
 
@@ -236,7 +236,7 @@ for video in record:
 
 | Attribute    | Type       | Description                        |
 |--------------|------------|------------------------------------|
-| `client`     | `Client`   | Client parent.                     |
+| `client`     | `Client`   | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.                     |
 | `url`        | `str`      | URL of the page the videos are on. |
 | `index`      | `int`      | Current generator index.           |
 | `page_index` | `int`      | Current generator page index.      |
@@ -250,7 +250,7 @@ for video in record:
 > > 
 > > | Argument    | Type       | Description                          |
 > > |-------------|------------|--------------------------------------|
-> > | `client`    | `Client`   | Client object to base from.          |
+> > | `client`    | `Client`   | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to base from.          |
 > > | `url`       | `str`      | URL of the page containing videos.   |
 > > | `corrector` | `Callable` | Function to call to correct parsing. |
 >
@@ -262,7 +262,7 @@ for video in record:
 > > |----------|-------|---------------------|
 > > | `index`  | `str` | Index of the video. |
 > >
-> > Returns a `Video` object.
+> > Returns a [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) object.
 > 
 > ### `len`
 > ¤ *func* `len( )`
@@ -279,12 +279,13 @@ for video in record:
 > > | Argument | Type  | Description        |
 > > |----------|-------|--------------------|
 > > | `index`  | `str` | Index of the page. |
+> 
 > /
 
 # Account object
 This object regroups everything related to a PH account.
-It is initialised during a `Client` object initialisation.
-if the `Client` does not intents to login, the object will be `None`, e.g:
+It is initialised during a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object initialisation.
+if the [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) does not intents to login, the object will be `None`, e.g:
 ```python
 >>> vanilla_client = phub.Client()
 >>> vanilla_client.account
@@ -297,7 +298,7 @@ None
 
 | Attribute | Type     | Description               |
 |-----------|----------|---------------------------|
-| `client`  | `Client` | Client parent.            |
+| `client`  | `Client` | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.            |
 | `name`    | `str`    | Name of the account user. |
 
 > ### `__new__`
@@ -308,24 +309,24 @@ None
 > 
 > ### `__init__`
 > > ¤ *func* `__init__( client )`
-> > Create a new `Account instance`.
+> > Create a new `Account instance` from a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > 
 > ### *prop:* `recommended`
 > 
-> > PH recommendations for the account, as a `VideoIterator` object.
+> > PH recommendations for the account, as a [`VideoIterator`](https://github.com/Egsagon/PHUB/wiki/Classes#videoiterator-object) object.
 >
 > ### *prop:* `watched`
 > 
-> > Video watching history, as a `VideoIterator` object.
+> > Video watching history, as a [`VideoIterator`](https://github.com/Egsagon/PHUB/wiki/Classes#videoiterator-object) object.
 > 
 > ### *prop:* `liked`
 > 
-> > Liked videos, as a `VideoIterator` object.
+> > Liked videos, as a [`VideoIterator`](https://github.com/Egsagon/PHUB/wiki/Classes#videoiterator-object) object.
 > 
 > /
 
 # User object
-Represents a PH account. Not to be confused with an `Account` object, which refers to the currently logged in `Client` account.
+Represents a PH account. Not to be confused with an [`Account`](https://github.com/Egsagon/PHUB/wiki/Classes#account-object) object, which refers to the currently logged in [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) account.
 PH users are repartited in multiple categories (from what i understood):
 - `user` -- A random user, not really a content creator.
 - `model` / `pornstar` -- A content creator or an actor but that does not publish himself
@@ -342,26 +343,26 @@ PH users are repartited in multiple categories (from what i understood):
 > > 
 > > | Argument | Type    | Description              |
 > > |----------|---------|--------------------------|
-> > | `video`  | `Video` | The video to parse from. |
+> > | `video`  | `Video` | The [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) to parse from. |
 > 
 > ### `get`
 > ¤ *class* `get( client, url=None, name=None )`
-> > Find a user on PH knowing only its channel URL or its name.
+> > Find a user on PH knowing only its channel URL or its name, basing from a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > 
 > > | Argument | Type    | Description              |
 > > |----------|---------|--------------------------|
-> > | `video`  | `Video` | The video to parse from. |
+> > | `video`  | `Video` | The [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) to parse from. |
 > > | `url`    | `str`   | URL of the user channel. |
 > > | `name`   | `str`   | User name.               |
 > 
 > ### *prop:* `videos`
 > 
-> > Get all videos pulished by the channel, as a `VideoIterator` object.
+> > Get all videos pulished by the channel, as a [`VideoIterator`](https://github.com/Egsagon/PHUB/wiki/Classes#videoiterator-object) object.
 > 
 > /
 
 # Like object
-Dataclass that represents likes and disklikes for a video.
+Dataclass that represents likes and disklikes for a [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object).
 
 | Attribute | Type  | Description  |
 |-----------|-------|--------------|
@@ -369,7 +370,7 @@ Dataclass that represents likes and disklikes for a video.
 | `down`    | `int` | Down thumbs. |
 
 # Tag object
-Dataclass that represents a video tag.
+Dataclass that represents a [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) tag.
 
 | Attribute | Type  | Description                           |
 |-----------|-------|---------------------------------------|
@@ -377,7 +378,7 @@ Dataclass that represents a video tag.
 | `count`   | `int` | How many times the tag appears on PH. |
 
 # Quality object
-Frozen class representing a quality for a video to download.
+Frozen class representing a quality for a [`Video`](https://github.com/Egsagon/PHUB/wiki/Classes#video-object) to download.
 
 | Attribute | Type        | Description           |
 |-----------|-------------|-----------------------|
@@ -385,7 +386,7 @@ Frozen class representing a quality for a video to download.
 
 > ### `__init__`
 > ¤ *func* `__init__( value )`
-> > Generate a new `Quality` object. Value can either be absolute (`int`), or a preset (`BEST`, `HALF`, `WORST`).
+> > Generate a new [`quality`](https://github.com/Egsagon/PHUB/wiki/Classes#quality-object) object. Value can either be absolute (`int`), or a preset (`BEST`, `HALF`, `WORST`).
 > > 
 > > | Argument | Type        | Description    |
 > > |----------|-------------|----------------|
@@ -393,7 +394,7 @@ Frozen class representing a quality for a video to download.
 > 
 > ### `select`
 > ¤ *func* `select( quals )`
-> > Select the appropriate quality in a dictionnary.
+> > Select the appropriate [`quality`](https://github.com/Egsagon/PHUB/wiki/Classes#quality-object) in a dictionnary.
 > > 
 > > | Argument | Type   | Description                                  |
 > > |----------|--------|----------------------------------------------|
