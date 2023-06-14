@@ -4,8 +4,8 @@ This API relies on the following OOP objects.
 It's the core object capable of interacting with PH. It has a special session that all other objects use to make requests.
 It is located in `phub/core.py`.
 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `__init__( username=None, password=None, session=None, autologin=False )`
-> 
+> ###  `__init__`
+> ¤ `__init__( username=None, password=None, session=None, autologin=False )`
 > > Initialises a new Client object.
 > > 
 > > The client can be used with or without client credentials.
@@ -17,8 +17,8 @@ It is located in `phub/core.py`.
 > > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old Client object.                                  |
 > > | `autologin` |`bool`              | If `True`, will start login directly after the client initialisation. if not, you would have to call the `login()` method if you want to login. |
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `login( throw=True )`
-> > 
+> ### `login`
+> ¤ `login( throw=True )`
 > > Attempt to post the credentials precised in the `__init__()` method.
 > > 
 > > | Argument | Type  | Description                                                                                             |
@@ -27,8 +27,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns whether the authentification has failed or not.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `from_file( data )`
-> 
+> ### `from_file`
+> ¤ `from_file( data )`
 > > Get credentials from a file, dictionnary object or JSON string and creates a new `Client` object.
 > > Useful to hide credentials from python files.
 > > 
@@ -38,8 +38,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `Client` object.
 >
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `get( url=None, key=None, preload=True )`
-> 
+> ### `get`
+> ¤ `get( url=None, key=None, preload=True )`
 > > Attempts to get a video knowing its PH URL or its viewkey. The viewkey is the argument passed into a video URL of 13 or 14 characters,
 > > e.g. in `https://www.pornhub.com/view_video.php.viewkey=abcdefg123456`, the viewkey is `abcdefg123456`.
 > > 
@@ -51,8 +51,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `Video` object.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `get_user( url=None, name=None )`
-> 
+> ### `get_user`
+> ¤ `get_user( url=None, name=None )`
 > > Fetch a PH user, channel, model or pornstar knowing either the URL of its profile, or its name.
 > > 
 > > Note: Fetching from a name only is an experimental feature.
@@ -64,8 +64,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `User` object.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `search( query )`
-> 
+> ### `search`
+> ¤ `search( query )`
 > > Send a query for videos on PH.
 > > 
 > > | Argument | Type  | Description                     |
@@ -74,8 +74,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `VideoIterator` object.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `_call( method, func, headers={}, data=None, simple_url=True, throw=True )`
-> 
+> ### `_call`
+> ¤ `_call( method, func, headers={}, data=None, simple_url=True, throw=True )`
 > > Send a custom request to PH servers.
 > > 
 > > | Argument     | Type   | Description                                                        |
@@ -96,8 +96,8 @@ Represents a PH video.
 
 Note: All *cached properties* 
 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `__init__( client, url, preload=False )`
->
+> ### `__init__`
+> ¤ `__init__( client, url, preload=False )`
 > > Generate a new video object, knowing its absolute URL.
 > > The initialisation requires a `Client` object to handle requests.
 > > 
@@ -107,19 +107,19 @@ Note: All *cached properties*
 > > | `url`     | `str`    | The absolute URL of the video.                      |
 > > | `preload` | `bool`   | Wether to automatically fetch and parse video data. |
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `refresh( )`
-> 
+> ### `refresh`
+> ¤ `refresh( )`
 > > Load or refresh the page of the video by sending a new requests to PH servers.
 > > Will also parse and resolve any obfuscation made on the video data.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `_lazy( )`
-> 
+> ### `_lazy`
+> ¤ `_lazy( )`
 > > Used internally. Same as `refresh()` but uses a cache system.
 > > 
 > > Returns the video clean data as `dict` object.
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `download( path, quality, quiet=False, callback=None, max_retries=5 )`
-> 
+> ### `download`
+> ¤ `download( path, quality, quiet=False, callback=None, max_retries=5 )`
 > > Download a PH video locally.
 > > 
 > > | Argument      | Type       | Description                                                                                           |
@@ -130,8 +130,8 @@ Note: All *cached properties*
 > > | `callback`    | `Callable` | If set, will constantly update progress by passing `current` and `total` arguents into this function. |
 > > | `max_retries` | `int`      | Maximum retries for fetching one segment. If the download still fails after, segment will be skipped. |
 > 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `get_M3U( quality, process=True )`
-> 
+> ### `get_M3U`
+> ¤ `get_M3U( quality, process=True )`
 > > Fetch the URL of the video M3U file containing segments for a certain quality.
 > > Optionally, process the file by fetching and parsing it.
 > > 
@@ -145,11 +145,11 @@ Note: All *cached properties*
 > > Returns the URL of the file if `process` is `False`, else a list of URLs for each video segment.
 > 
 
-> ### [property](cached-property) `title`
+> ### *property* `title`
 >
 > > The title of the video.
 >
-> ### [property](cached-property) `image_url`
+> ### *property* `image_url`
 > 
 > > The image URL of the video.
 > > To fetch, use something like:
@@ -162,11 +162,11 @@ Note: All *cached properties*
 > >     file.write(image.content)
 > > ```
 >
-> ### [property](cached-property) `is_vertical`
+> ### *property* `is_vertical`
 >
 > > Wether the video is in vertical mode.
 >
-> ### [property](cached-property) `duration`
+> ### *property* `duration`
 >
 > > The duration of the video as a `timedelta` object.
 > > To get time as an `int` in seconds, use:
@@ -174,27 +174,27 @@ Note: All *cached properties*
 > > seconds = video.duration.total_seconds()
 > > ```
 >
-> ### [property](cached-property) `tags`
+> ### *property* `tags`
 >
 > > Get a list of `Tag` objects, each representing a tag of the video.
 >
-> ### [property](cached-property) `like`
+> ### *property* `like`
 >
 > > `Like` dataclass of the video. Represent likes and dislikes of the video.
 >
-> ### [property](cached-property) `views`
+> ### *property* `views`
 >
 > > Number of views of the video as an `int`.
 >
-> ### [property](cached-property) `hotspots`
+> ### *property* `hotspots`
 >
 > > List of each location of a hotspot on a video, in seconds.
 >
-> ### [property](cached-property) `date`
+> ### *property* `date`
 >
 > > The release date of the video as a `datetime` object.
 >
-> ### [property](cached-property) `author`
+> ### *property* `author`
 >
 > > A `User` object representing the author of the video.
 >
@@ -218,21 +218,37 @@ for video in record:
 # it will fetch indefinitely until it reaches the end.
 ```
 
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `__init__( client, url, corrector=None )`
+> ### `__init__`
+> ¤ `__init__( client, url, corrector=None )`
+> > Creates a new video iterator.
+> > 
+> > | Argument    | Type       | Description                          |
+> > |-------------|------------|--------------------------------------|
+> > | `client`    | `Client`   | Client object to base from.          |
+> > | `url`       | `str`      | URL of the page containing videos.   |
+> > | `corrector` | `Callable` | Function to call to correct parsing. |
 >
-> > ...
->
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `get( index )`
->
-> > ...
->
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `len( )`
->
-> > ...
->
-> ### [function](https://github.com/Egsagon/PHUB/blob/master/assets/func.png) `_get_page( index )`
->
-> > ...
+> ### `get`
+> ¤ `get( index )`
+> > Get a specific video at a certian index. Can also be called using `__getitem__`.
+> > 
+> > | Argument | Type  | Description         |
+> > |----------|-------|---------------------|
+> > | `index`  | `str` | Index of the video. |
+> >
+> > Returns a `Video` object.
+> 
+> ### `len`
+> ¤ `len( )`
+> > Get the amount of videos in the iterator.
+> > Works only for iterators emaning from a query.
+> > May occur errors.
+> > 
+> > Returns an `int` object.
+> 
+> ### `_get_page`
+> ¤ `_get_page( index )`
+> > Used internally to fetch and parse a single page.
 >
 > /
 
