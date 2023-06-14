@@ -12,8 +12,8 @@ It is located in `phub/core.py`.
 | `account`           | `Account`          | Client's account OOP representation.                      |
 | `logged`            | `bool`             | Wether the client is logged in with the provided account. |
 
-> ### *func* `__init__`
-> ¤ `__init__( username=None, password=None, session=None, autologin=False )`
+> ### `__init__`
+> ¤ *func* `__init__( username=None, password=None, session=None, autologin=False )`
 > > Initialises a new Client object.
 > > 
 > > The client can be used with or without client credentials.
@@ -25,8 +25,8 @@ It is located in `phub/core.py`.
 > > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old Client object.                                  |
 > > | `autologin` |`bool`              | If `True`, will start login directly after the client initialisation. if not, you would have to call the `login()` method if you want to login. |
 > 
-> ### *func* `login`
-> ¤ `login( throw=True )`
+> ### `login`
+> ¤ *func* `login( throw=True )`
 > > Attempt to post the credentials precised in the `__init__()` method.
 > > 
 > > | Argument | Type  | Description                                                                                             |
@@ -35,8 +35,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns whether the authentification has failed or not.
 > 
-> ### *class* `from_file`
-> ¤ `from_file( data )`
+> ### `from_file`
+> ¤ *classmethod* `from_file( data )`
 > > Get credentials from a file, dictionnary object or JSON string and creates a new `Client` object.
 > > Useful to hide credentials from python files.
 > > 
@@ -46,8 +46,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `Client` object.
 >
-> ### *func* `get`
-> ¤ `get( url=None, key=None, preload=True )`
+> ### `get`
+> ¤ *func* `get( url=None, key=None, preload=True )`
 > > Attempts to get a video knowing its PH URL or its viewkey. The viewkey is the argument passed into a video URL of 13 or 14 characters,
 > > e.g. in `https://www.pornhub.com/view_video.php.viewkey=abcdefg123456`, the viewkey is `abcdefg123456`.
 > > 
@@ -59,8 +59,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `Video` object.
 > 
-> ### *func* `get_user`
-> ¤ `get_user( url=None, name=None )`
+> ### `get_user`
+> ¤ *func* `get_user( url=None, name=None )`
 > > Fetch a PH user, channel, model or pornstar knowing either the URL of its profile, or its name.
 > > 
 > > Note: Fetching from a name only is an experimental feature.
@@ -72,8 +72,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `User` object.
 > 
-> ### *func* `search`
-> ¤ `search( query )`
+> ### `search`
+> ¤ *func* `search( query )`
 > > Send a query for videos on PH.
 > > 
 > > | Argument | Type  | Description                     |
@@ -82,8 +82,8 @@ It is located in `phub/core.py`.
 > > 
 > > Returns a `VideoIterator` object.
 > 
-> ### *func* `_call`
-> ¤ `_call( method, func, headers={}, data=None, simple_url=True, throw=True )`
+> ### `_call`
+> ¤ *func* `_call( method, func, headers={}, data=None, simple_url=True, throw=True )`
 > > Send a custom request to PH servers.
 > > 
 > > | Argument     | Type   | Description                                                        |
@@ -112,8 +112,8 @@ Note: All properties are cached. Use `refresh()` to reload them.
 | `page`    | `str`    | Raw video page.         |
 | `data`    | `dict`   | Unobsucated video data. |
 
-> ### *func* `__init__`
-> ¤ `__init__( client, url, preload=False )`
+> ### `__init__`
+> ¤ *func* `__init__( client, url, preload=False )`
 > > Generate a new video object, knowing its absolute URL.
 > > The initialisation requires a `Client` object to handle requests.
 > > 
@@ -123,19 +123,19 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > > | `url`     | `str`    | The absolute URL of the video.                      |
 > > | `preload` | `bool`   | Wether to automatically fetch and parse video data. |
 > 
-> ### *func* `refresh`
-> ¤ `refresh( )`
+> ### `refresh`
+> ¤ *func* `refresh( )`
 > > Load or refresh the page of the video by sending a new requests to PH servers.
 > > Will also parse and resolve any obfuscation made on the video data.
 > 
-> ### *func* `_lazy`
-> ¤ `_lazy( )`
+> ### `_lazy`
+> ¤ *func* `_lazy( )`
 > > Used internally. Same as `refresh()` but uses a cache system.
 > > 
 > > Returns the video clean data as `dict` object.
 > 
-> ### *func* `download`
-> ¤ `download( path, quality, quiet=False, callback=None, max_retries=5 )`
+> ### `download`
+> ¤ *func* `download( path, quality, quiet=False, callback=None, max_retries=5 )`
 > > Download a PH video locally.
 > > 
 > > | Argument      | Type       | Description                                                                                           |
@@ -146,8 +146,8 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > > | `callback`    | `Callable` | If set, will constantly update progress by passing `current` and `total` arguents into this function. |
 > > | `max_retries` | `int`      | Maximum retries for fetching one segment. If the download still fails after, segment will be skipped. |
 > 
-> ### *func* `get_M3U`
-> ¤ `get_M3U( quality, process=True )`
+> ### `get_M3U`
+> ¤ *func* `get_M3U( quality, process=True )`
 > > Fetch the URL of the video M3U file containing segments for a certain quality.
 > > Optionally, process the file by fetching and parsing it.
 > > 
@@ -161,11 +161,11 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > > Returns the URL of the file if `process` is `False`, else a list of URLs for each video segment.
 > /
 
-> ### *prop* `title`
+> ### *prop:* `title`
 >
 > > The title of the video.
 >
-> ### *prop* `image_url`
+> ### *prop:* `image_url`
 > 
 > > The image URL of the video.
 > > To fetch, use something like:
@@ -178,11 +178,11 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > >     file.write(image.content)
 > > ```
 >
-> ### *prop* `is_vertical`
+> ### *prop:* `is_vertical`
 >
 > > Wether the video is in vertical mode.
 >
-> ### *prop* `duration`
+> ### *prop:* `duration`
 >
 > > The duration of the video as a `timedelta` object.
 > > To get time as an `int` in seconds, use:
@@ -190,27 +190,27 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > > seconds = video.duration.total_seconds()
 > > ```
 >
-> ### *prop* `tags`
+> ### *prop:* `tags`
 >
 > > Get a list of `Tag` objects, each representing a tag of the video.
 >
-> ### *prop* `like`
+> ### *prop:* `like`
 >
 > > `Like` dataclass of the video. Represent likes and dislikes of the video.
 >
-> ### *prop* `views`
+> ### *prop:* `views`
 >
 > > Number of views of the video as an `int`.
 >
-> ### *prop* `hotspots`
+> ### *prop:* `hotspots`
 >
 > > List of each location of a hotspot on a video, in seconds.
 >
-> ### *prop* `date`
+> ### *prop:* `date`
 >
 > > The release date of the video as a `datetime` object.
 >
-> ### *prop* `author`
+> ### *prop:* `author`
 >
 > > A `User` object representing the author of the video.
 >
@@ -244,8 +244,8 @@ for video in record:
 | `page`       | `str`      | Current generator unparsed page.   |
 | `corrector`  | `Callable` | Video parsing corrector function.  |
 
-> ### *func* `__init__`
-> ¤ `__init__( client, url, corrector=None )`
+> ### `__init__`
+> ¤ *func* `__init__( client, url, corrector=None )`
 > > Creates a new video iterator.
 > > 
 > > | Argument    | Type       | Description                          |
@@ -254,8 +254,8 @@ for video in record:
 > > | `url`       | `str`      | URL of the page containing videos.   |
 > > | `corrector` | `Callable` | Function to call to correct parsing. |
 >
-> ### *func* `get`
-> ¤ `get( index )`
+> ### `get`
+> ¤ *func* `get( index )`
 > > Get a specific video at a certian index. Can also be called using `__getitem__`.
 > > 
 > > | Argument | Type  | Description         |
@@ -264,16 +264,16 @@ for video in record:
 > >
 > > Returns a `Video` object.
 > 
-> ### *func* `len`
-> ¤ `len( )`
+> ### `len`
+> ¤ *func* `len( )`
 > > Get the amount of videos in the iterator.
 > > Works only for iterators emaning from a query.
 > > May occur errors.
 > > 
 > > Returns an `int` object.
 > 
-> ### *func* `_get_page`
-> ¤ `_get_page( index )`
+> ### `_get_page`
+> ¤ *func* `_get_page( index )`
 > > Used internally to fetch and parse a single page.
 > > 
 > > | Argument | Type  | Description        |
@@ -300,25 +300,25 @@ None
 | `client`  | `Client` | Client parent.            |
 | `name`    | `str`    | Name of the account user. |
 
-> ### *func* `__new__`
-> > ¤ `__init__( client )`
+> ### `__new__`
+> > ¤ *func* `__init__( client )`
 > > Checks if client intents to log in and decides whether to create the object.
 > > 
 > > Returns a new empty `Account` object or `None`.
 > 
-> ### *func* `__init__`
-> > ¤ `__init__( client )`
+> ### `__init__`
+> > ¤ *func* `__init__( client )`
 > > Create a new `Account instance`.
 > 
-> ### *property* `recommended`
+> ### *prop:* `recommended`
 > 
 > > PH recommendations for the account, as a `VideoIterator` object.
 >
-> ### *property* `watched`
+> ### *prop:* `watched`
 > 
 > > Video watching history, as a `VideoIterator` object.
 > 
-> ### *property* `liked`
+> ### *prop:* `liked`
 > 
 > > Liked videos, as a `VideoIterator` object.
 > 
@@ -336,16 +336,16 @@ PH users are repartited in multiple categories (from what i understood):
 | `name`    | `str` | Name of the user.           |
 | `path`    | `str` | Short URL of the user page. |
 
-> ### *class* `from_video`
-> ¤ `from_video( video )`
+> ### `from_video`
+> ¤ *class* `from_video( video )`
 > > Find the user in a video.
 > > 
 > > | Argument | Type    | Description              |
 > > |----------|---------|--------------------------|
 > > | `video`  | `Video` | The video to parse from. |
 > 
-> ### *class* `get`
-> ¤ `get( client, url=None, name=None )`
+> ### `get`
+> ¤ *class* `get( client, url=None, name=None )`
 > > Find a user on PH knowing only its channel URL or its name.
 > > 
 > > | Argument | Type    | Description              |
@@ -354,7 +354,7 @@ PH users are repartited in multiple categories (from what i understood):
 > > | `url`    | `str`   | URL of the user channel. |
 > > | `name`   | `str`   | User name.               |
 > 
-> ### *prop* `videos`
+> ### *prop:* `videos`
 > 
 > > Get all videos pulished by the channel, as a `VideoIterator` object.
 > 
@@ -383,16 +383,16 @@ Frozen class representing a quality for a video to download.
 |-----------|-------------|-----------------------|
 | `value`   | `str | int` | Value of the quality. |
 
-> ### *func* `__init__`
-> ¤ `__init__( value )`
+> ### `__init__`
+> ¤ *func* `__init__( value )`
 > > Generate a new `Quality` object. Value can either be absolute (`int`), or a preset (`BEST`, `HALF`, `WORST`).
 > > 
 > > | Argument | Type        | Description    |
 > > |----------|-------------|----------------|
 > > | `value`  | `str | int` | Quality value. |
 > 
-> ### *func* `select`
-> ¤ `select( quals )`
+> ### `select`
+> ¤ *func* `select( quals )`
 > > Select the appropriate quality in a dictionnary.
 > > 
 > > | Argument | Type   | Description                                  |
