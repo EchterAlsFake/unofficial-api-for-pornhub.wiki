@@ -14,7 +14,7 @@ It is located in `phub/core.py`.
 
 > ### `__init__`
 > ¤ *func* `__init__( username=None, password=None, session=None, autologin=False )`
-> > Initialises a new [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
+> > Initialises a new [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > 
 > > The client can be used with or without client credentials.
 > > 
@@ -22,7 +22,7 @@ It is located in `phub/core.py`.
 > > | ----------- |------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 > > | `username`  | `str`              |Optional username of the account to connect to.                                                                                                  |
 > > | `password`  | `str`              | Optional password of the account to connect to.                                                                                                 |
-> > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.                                  |
+> > | `session`   | `requests.Session` | Optional session to base the client from. Useful if you want to recover the session from an old [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.                                  |
 > > | `autologin` |`bool`              | If `True`, will start login directly after the client initialisation. if not, you would have to call the `login()` method if you want to login. |
 > 
 > ### `login`
@@ -37,14 +37,14 @@ It is located in `phub/core.py`.
 > 
 > ### `from_file`
 > ¤ *classmethod* `from_file( data )`
-> > Get credentials from a file, dictionnary object or JSON string and creates a new [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
+> > Get credentials from a file, dictionnary object or JSON string and creates a new [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > Useful to hide credentials from python files.
 > > 
 > > | Argument | Type                          | Description                     |
 > > |----------|-------------------------------|---------------------------------|
 > > | `data`   | `str` | `dict` | `TextIOBase` | The data to parse or read from. |
 > > 
-> > Returns a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
+> > Returns a [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 >
 > ### `get`
 > ¤ *func* `get( url=None, key=None, preload=True )`
@@ -106,7 +106,7 @@ Note: All properties are cached. Use `refresh()` to reload them.
 
 | Attribute | Type     | Description             |
 |-----------|----------|-------------------------|
-| `client`  | `Client` | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.          |
+| `client`  | `Client` | [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.          |
 | `url`     | `str`    | URL of the video.       |
 | `key`     | `str`    | URL video viewkey.      |
 | `page`    | `str`    | Raw video page.         |
@@ -115,7 +115,7 @@ Note: All properties are cached. Use `refresh()` to reload them.
 > ### `__init__`
 > ¤ *func* `__init__( client, url, preload=False )`
 > > Generate a new video object, knowing its absolute URL.
-> > The initialisation requires a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to handle requests.
+> > The initialisation requires a [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to handle requests.
 > > 
 > > | Argument  | Type     | Description                                         |
 > > |-----------|----------|-----------------------------------------------------|
@@ -236,7 +236,7 @@ for video in record:
 
 | Attribute    | Type       | Description                        |
 |--------------|------------|------------------------------------|
-| `client`     | `Client`   | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.                     |
+| `client`     | `Client`   | [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.                     |
 | `url`        | `str`      | URL of the page the videos are on. |
 | `index`      | `int`      | Current generator index.           |
 | `page_index` | `int`      | Current generator page index.      |
@@ -250,7 +250,7 @@ for video in record:
 > > 
 > > | Argument    | Type       | Description                          |
 > > |-------------|------------|--------------------------------------|
-> > | `client`    | `Client`   | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to base from.          |
+> > | `client`    | `Client`   | [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object to base from.          |
 > > | `url`       | `str`      | URL of the page containing videos.   |
 > > | `corrector` | `Callable` | Function to call to correct parsing. |
 >
@@ -284,8 +284,8 @@ for video in record:
 
 # Account object
 This object regroups everything related to a PH account.
-It is initialised during a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object initialisation.
-if the [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) does not intents to login, the object will be `None`, e.g:
+It is initialised during a [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object initialisation.
+if the [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) does not intents to login, the object will be `None`, e.g:
 ```python
 >>> vanilla_client = phub.Client()
 >>> vanilla_client.account
@@ -298,7 +298,7 @@ None
 
 | Attribute | Type     | Description               |
 |-----------|----------|---------------------------|
-| `client`  | `Client` | [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.            |
+| `client`  | `Client` | [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) parent.            |
 | `name`    | `str`    | Name of the account user. |
 
 > ### `__new__`
@@ -309,7 +309,7 @@ None
 > 
 > ### `__init__`
 > > ¤ *func* `__init__( client )`
-> > Create a new `Account instance` from a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
+> > Create a new `Account instance` from a [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > 
 > ### *prop:* `recommended`
 > 
@@ -326,7 +326,7 @@ None
 > /
 
 # User object
-Represents a PH account. Not to be confused with an [`Account`](https://github.com/Egsagon/PHUB/wiki/Classes#account-object) object, which refers to the currently logged in [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) account.
+Represents a PH account. Not to be confused with an [`Account`](https://github.com/Egsagon/PHUB/wiki/Classes#account-object) object, which refers to the currently logged in [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) account.
 PH users are repartited in multiple categories (from what i understood):
 - `user` -- A random user, not really a content creator.
 - `model` / `pornstar` -- A content creator or an actor but that does not publish himself
@@ -347,7 +347,7 @@ PH users are repartited in multiple categories (from what i understood):
 > 
 > ### `get`
 > ¤ *class* `get( client, url=None, name=None )`
-> > Find a user on PH knowing only its channel URL or its name, basing from a [Client](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
+> > Find a user on PH knowing only its channel URL or its name, basing from a [`Client`](https://github.com/Egsagon/PHUB/wiki/Classes#client-object) object.
 > > 
 > > | Argument | Type    | Description              |
 > > |----------|---------|--------------------------|
