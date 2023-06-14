@@ -1,1 +1,1 @@
-![PHUB](https://github.com/Egsagon/PHUB/blob/master/assets/logo.png)
+![PHUB](https://github.com/Egsagon/PHUB/blob/master/assets/logo-256.jpg)
