@@ -1,9 +1,5 @@
 Welcome to the PHUB wiki!
 
-PHUB is an API made for PornHub (refered as PH).
-
-![PHUB](https://github.com/Egsagon/PHUB/blob/master/assets/banner-stripped.jpg)
-
 # Content
 
 1. [Home](https://github.com/Egsagon/PHUB/wiki)
