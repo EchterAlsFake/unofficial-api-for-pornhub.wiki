@@ -12,3 +12,4 @@ Welcome to the PHUB wiki!
 # Why?
 Normally, downloading PH videos could be done using [`youtube-dl`](https://github.com/ytdl-org/youtube-dl). But it doesn't work anymore (as of now) for most of videos on the website.
 Therefore, this repository is an extended version of [`pfetch`](https://github.com/Egsagon/pornhub-fetch), a small script that aimed to exclusively download videos from PH.
++ I find it fun to write API wrappers for websites (i need help)
